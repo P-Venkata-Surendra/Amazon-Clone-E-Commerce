@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Amazon Clone</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* =====================================================
+           AMAZON AI ASSISTANT
+           Everything is inside index.html
+           ===================================================== */
+
+        #amazonAIButton {
+            position: fixed !important;
+            right: 25px !important;
+            bottom: 25px !important;
+
+            width: 65px !important;
+            height: 65px !important;
+
+            border: none !important;
+            border-radius: 50% !important;
+
+            background: #ff9900 !important;
+            color: #111111 !important;
+
+            font-size: 30px !important;
+
+            cursor: pointer !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.30) !important;
+
+            z-index: 2147483647 !important;
+
+            transition: transform 0.2s ease;
+        }
+
+
+        #amazonAIButton:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* =====================================================
+           AI CHAT WINDOW
+           ===================================================== */
+
+        #amazonAIWindow {
+
+            position: fixed !important;
+
+            right: 25px !important;
+            bottom: 105px !important;
+
+            width: 370px !important;
+            height: 500px !important;
+
+            background: #ffffff !important;
+
+            border-radius: 12px !important;
+
+            border: 1px solid #dddddd !important;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.30) !important;
+
+            display: none;
+
+            flex-direction: column;
+
+            overflow: hidden;
+
+            z-index: 2147483646 !important;
+        }
+
+
+        /* =====================================================
+           AI HEADER
+           ===================================================== */
+
+        #amazonAIHeader {
+
+            height: 55px;
+
+            background: #131921;
+
+            color: white;
+
+            padding: 0 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            flex-shrink: 0;
+        }
+
+
+        #amazonAIClose {
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            line-height: 1;
+        }
+
+
+        #amazonAIClose:hover {
+            color: #ff9900;
+        }
+
+
+        /* =====================================================
+           CHAT MESSAGES
+           ===================================================== */
+
+        #amazonAIMessages {
+
+            flex: 1;
+
+            padding: 15px;
+
+            overflow-y: auto;
+
+            background: #f5f5f5;
+        }
+
+
+        .amazon-ai-message {
+
+            margin-bottom: 12px;
+
+            padding: 10px 12px;
+
+            border-radius: 10px;
+
+            max-width: 85%;
+
+            line-height: 1.45;
+
+            font-size: 14px;
+
+            word-wrap: break-word;
+
+            white-space: pre-wrap;
+        }
+
+
+        .amazon-ai-bot {
+
+            background: white;
+
+            border: 1px solid #dddddd;
+
+            margin-right: auto;
+        }
+
+
+        .amazon-ai-user {
+
+            background: #ffdf85;
+
+            margin-left: auto;
+        }
+
+
+        .amazon-ai-typing {
+
+            font-style: italic;
+
+            color: #666666;
+        }
+
+
+        /* =====================================================
+           INPUT AREA
+           ===================================================== */
+
+        #amazonAIInputArea {
+
+            display: flex;
+
+            padding: 10px;
+
+            border-top: 1px solid #dddddd;
+
+            background: white;
+
+            flex-shrink: 0;
+        }
+
+
+        #amazonAIInput {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 11px;
+
+            border: 1px solid #bbbbbb;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+
+        #amazonAIInput:focus {
+
+            border-color: #ff9900;
+        }
+
+
+        #amazonAISend {
+
+            margin-left: 8px;
+
+            padding: 10px 15px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #ff9900;
+
+            color: #111111;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        #amazonAISend:hover {
+
+            background: #ffad1f;
+        }
+
+
+        #amazonAISend:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 600px) {
+
+            #amazonAIWindow {
+
+                right: 10px !important;
+
+                bottom: 90px !important;
+
+                width: calc(100% - 20px) !important;
+
+                height: 500px !important;
+            }
+
+
+            #amazonAIButton {
+
+                right: 15px !important;
+
+                bottom: 15px !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+<div style="
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:80px;
+    height:80px;
+    background:red;
+    color:white;
+    z-index:999999999;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+">
+    🤖
+</div>
+
+
+<!-- =========================================================
+     AMAZON AI ASSISTANT BUTTON
+     ========================================================= -->
+
+<button
+    id="amazonAIButton"
+    type="button"
+    onclick="openAmazonAI()"
+    aria-label="Open Amazon AI Assistant">
+
+    🤖
+
+</button>
+
+
+<!-- =========================================================
+     AMAZON AI ASSISTANT CHAT WINDOW
+     ========================================================= -->
+
+<div
+    id="amazonAIWindow">
+
+
+    <!-- AI HEADER -->
+
+    <div id="amazonAIHeader">
+
+        <span>
+            🤖 Amazon AI Assistant
+        </span>
+
+
+        <button
+            id="amazonAIClose"
+            type="button"
+            onclick="closeAmazonAI()"
+            aria-label="Close AI Assistant">
+
+            ×
+
+        </button>
+
+    </div>
+
+
+    <!-- AI MESSAGES -->
+
+    <div id="amazonAIMessages">
+
+
+        <div
+            class="amazon-ai-message amazon-ai-bot">
+
+            👋 Hello! I'm your Amazon AI Assistant.
+
+            How can I help you today?
+
+        </div>
+
+
+    </div>
+
+
+    <!-- AI INPUT -->
+
+    <div id="amazonAIInputArea">
+
+
+        <input
+            id="amazonAIInput"
+            type="text"
+            placeholder="Ask something..."
+            autocomplete="off"
+        >
+
+
+        <button
+            id="amazonAISend"
+            type="button"
+            onclick="sendAmazonAI()">
+
+            Send
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     NAVBAR
+     ========================================================= -->
+
+<header class="navbar">
+
+
+    <div class="logo">
+
+        Amazon<span>.clone</span>
+
+    </div>
+
+
+    <form
+        class="search-box"
+        action="{{ url_for('products') }}"
+        method="GET">
+
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+        >
+
+
+        <button type="submit">
+
+            🔍
+
+        </button>
+
+
+    </form>
+
+
+    <div class="nav-links">
+
+
+        {% if current_user.is_authenticated %}
+
+
+            <span>
+
+                Hello, {{ current_user.name }}
+
+            </span>
+
+
+            <a href="{{ url_for('orders') }}">
+
+                Orders
+
+            </a>
+
+
+            <a href="{{ url_for('insert_product') }}">
+
+                ➕ Add Product
+
+            </a>
+
+
+            <a href="{{ url_for('logout') }}">
+
+                Logout
+
+            </a>
+
+
+        {% else %}
+
+
+            <a href="{{ url_for('login') }}">
+
+                Login
+
+            </a>
+
+
+            <a href="{{ url_for('register') }}">
+
+                Register
+
+            </a>
+
+
+        {% endif %}
+
+
+        <a href="{{ url_for('cart') }}">
+
+            🛒 Cart
+
+        </a>
+
+
+    </div>
+
+
+</header>
+
+
+<!-- =========================================================
+     CATEGORY NAVIGATION
+     ========================================================= -->
+
+<nav class="category-bar">
+
+
+    <a href="{{ url_for('products') }}">
+
+        All
+
+    </a>
+
+
+    {% for category in categories %}
+
+
+        <a
+            href="{{ url_for('products', category=category.id) }}">
+
+            {{ category.name }}
+
+        </a>
+
+
+    {% endfor %}
+
+
+</nav>
+
+
+<!-- =========================================================
+     FLASH MESSAGES
+     ========================================================= -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+
+    {% if messages %}
+
+
+        <div class="messages">
+
+
+            {% for category, message in messages %}
+
+
+                <div class="message {{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% endif %}
+
+
+{% endwith %}
+
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <h1>
+
+            Welcome to Amazon Clone
+
+        </h1>
+
+
+        <p>
+
+            Discover amazing products at great prices.
+
+        </p>
+
+
+        <a
+            href="{{ url_for('products') }}"
+            class="hero-button">
+
+            Shop Now
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     PRODUCTS
+     ========================================================= -->
+
+<section class="products-section">
+
+
+    <h2>
+
+        Today's Deals
+
+    </h2>
+
+
+    <div class="product-grid">
+
+
+        {% for product in products %}
+
+
+            <div class="product-card">
+
+
+                <!-- PRODUCT IMAGE -->
+
+                <img
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                >
+
+
+                <div class="product-info">
+
+
+                    <!-- PRODUCT NAME -->
+
+                    <h3>
+
+                        {{ product.name }}
+
+                    </h3>
+
+
+                    <!-- RATING -->
+
+                    <div class="rating">
+
+                        ⭐ {{ product.rating }}
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <p class="price">
+
+                        ₹{{ "%.2f"|format(product.price|float) }}
+
+                    </p>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="card-buttons">
+
+
+                        <a
+                            href="{{ url_for(
+                                'product_details',
+                                product_id=product.id
+                            ) }}"
+                            class="details-btn">
+
+                            View
+
+                        </a>
+
+
+                        {% if current_user.is_authenticated %}
+
+
+                            <a
+                                href="{{ url_for(
+                                    'add_to_cart',
+                                    product_id=product.id
+                                ) }}"
+                                class="cart-btn">
+
+                                Add to Cart
+
+                            </a>
+
+
+                        {% else %}
+
+
+                            <a
+                                href="{{ url_for('login') }}"
+                                class="cart-btn">
+
+                                Login to Buy
+
+                            </a>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer>
+
+
+    <p>
+
+        © 2026 Amazon Clone | Built with Python Flask
+
+    </p>
+
+
+</footer>
+
+
+<!-- =========================================================
+     EXISTING JAVASCRIPT
+     ========================================================= -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+
+<!-- =========================================================
+     AMAZON AI JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+
+    /* =====================================================
+       OPEN AI CHAT
+       ===================================================== */
+
+    function openAmazonAI() {
+
+        const windowElement =
+            document.getElementById("amazonAIWindow");
+
+        const buttonElement =
+            document.getElementById("amazonAIButton");
+
+        const inputElement =
+            document.getElementById("amazonAIInput");
+
+
+        windowElement.style.display = "flex";
+
+        buttonElement.style.display = "none";
+
+
+        setTimeout(function() {
+
+            inputElement.focus();
+
+        }, 100);
+
+    }
+
+
+    /* =====================================================
+       CLOSE AI CHAT
+       ===================================================== */
+
+    function closeAmazonAI() {
+
+        const windowElement =
+            document.getElementById("amazonAIWindow");
+
+        const buttonElement =
+            document.getElementById("amazonAIButton");
+
+
+        windowElement.style.display = "none";
+
+        buttonElement.style.display = "flex";
+
+    }
+
+
+    /* =====================================================
+       SEND MESSAGE
+       ===================================================== */
+
+    async function sendAmazonAI() {
+
+
+        const inputElement =
+            document.getElementById("amazonAIInput");
+
+        const sendButton =
+            document.getElementById("amazonAISend");
+
+        const messagesElement =
+            document.getElementById("amazonAIMessages");
+
+
+        const message =
+            inputElement.value.trim();
+
+
+        if (!message) {
+
+            return;
+
+        }
+
+
+        /* -----------------------------------------------
+           SHOW USER MESSAGE
+           ----------------------------------------------- */
+
+        addAmazonAIMessage(
+            message,
+            "user"
+        );
+
+
+        inputElement.value = "";
+
+        sendButton.disabled = true;
+
+
+        /* -----------------------------------------------
+           TYPING MESSAGE
+           ----------------------------------------------- */
+
+        const typingElement =
+            document.createElement("div");
+
+
+        typingElement.id =
+            "amazonAITyping";
+
+
+        typingElement.className =
+            "amazon-ai-message amazon-ai-bot amazon-ai-typing";
+
+
+        typingElement.innerText =
+            "AI is thinking...";
+
+
+        messagesElement.appendChild(
+            typingElement
+        );
+
+
+        scrollAmazonAI();
+
+
+        /* -----------------------------------------------
+           SEND REQUEST TO FLASK
+           ----------------------------------------------- */
+
+        try {
+
+
+            const response =
+                await fetch(
+                    "/chatbot",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            message: message
+                        })
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            /* Remove typing */
+
+            const typing =
+                document.getElementById(
+                    "amazonAITyping"
+                );
+
+
+            if (typing) {
+
+                typing.remove();
+
+            }
+
+
+            /* -------------------------------------------
+               DISPLAY GEMINI RESPONSE
+               ------------------------------------------- */
+
+            if (response.ok) {
+
+
+                addAmazonAIMessage(
+                    data.reply ||
+                    "Sorry, I couldn't generate a response.",
+                    "bot"
+                );
+
+
+            } else {
+
+
+                addAmazonAIMessage(
+                    data.reply ||
+                    "Sorry, something went wrong.",
+                    "bot"
+                );
+
+            }
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Amazon AI Error:",
+                error
+            );
+
+
+            const typing =
+                document.getElementById(
+                    "amazonAITyping"
+                );
+
+
+            if (typing) {
+
+                typing.remove();
+
+            }
+
+
+            addAmazonAIMessage(
+                "Sorry, I couldn't connect to the AI assistant. Please try again.",
+                "bot"
+            );
+
+
+        } finally {
+
+
+            sendButton.disabled = false;
+
+
+            inputElement.focus();
+
+        }
+
+
+    }
+
+
+    /* =====================================================
+       ADD MESSAGE
+       ===================================================== */
+
+    function addAmazonAIMessage(
+        message,
+        type
+    ) {
+
+
+        const messagesElement =
+            document.getElementById(
+                "amazonAIMessages"
+            );
+
+
+        const messageElement =
+            document.createElement("div");
+
+
+        messageElement.className =
+            "amazon-ai-message";
+
+
+        if (type === "user") {
+
+            messageElement.classList.add(
+                "amazon-ai-user"
+            );
+
+        } else {
+
+            messageElement.classList.add(
+                "amazon-ai-bot"
+            );
+
+        }
+
+
+        messageElement.innerText =
+            message;
+
+
+        messagesElement.appendChild(
+            messageElement
+        );
+
+
+        scrollAmazonAI();
+
+    }
+
+
+    /* =====================================================
+       SCROLL CHAT
+       ===================================================== */
+
+    function scrollAmazonAI() {
+
+
+        const messagesElement =
+            document.getElementById(
+                "amazonAIMessages"
+            );
+
+
+        messagesElement.scrollTop =
+            messagesElement.scrollHeight;
+
+    }
+
+
+    /* =====================================================
+       ENTER KEY
+       ===================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+
+            const inputElement =
+                document.getElementById(
+                    "amazonAIInput"
+                );
+
+
+            inputElement.addEventListener(
+                "keydown",
+                function(event) {
+
+
+                    if (
+                        event.key === "Enter" &&
+                        !event.shiftKey
+                    ) {
+
+
+                        event.preventDefault();
+
+
+                        sendAmazonAI();
+
+
+                    }
+
+                }
+            );
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

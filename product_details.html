@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Amazon<span>.clone</span>
+    </div>
+
+    <form
+        class="search-box"
+        action="{{ url_for('products') }}"
+        method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+        >
+
+        <button>
+            🔍
+        </button>
+
+    </form>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('index') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('cart') }}">
+            🛒 Cart
+        </a>
+
+    </div>
+
+</header>
+
+
+<div class="details-container">
+
+    <div class="details-image">
+
+        <img
+            src="{{ product.image }}"
+            alt="{{ product.name }}"
+        >
+
+    </div>
+
+
+    <div class="details-content">
+
+        <h1>
+            {{ product.name }}
+        </h1>
+
+        <div class="rating">
+            ⭐ {{ product.rating }} / 5
+        </div>
+
+        <hr>
+
+        <p class="large-price">
+
+            ₹{{ "%.2f"|format(product.price|float) }}
+
+        </p>
+
+        <p>
+
+            {{ product.description }}
+
+        </p>
+
+        <p>
+
+            <strong>
+                Available:
+            </strong>
+
+            {{ product.stock }} units
+
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+        <div class="product-action-buttons">
+
+    <!-- Add To Cart -->
+
+    <a
+        href="{{ url_for('add_to_cart', product_id=product.id) }}"
+        class="cart-btn">
+
+        Add to Cart
+
+    </a>
+
+
+    <!-- Buy Now -->
+
+    {% if current_user.is_authenticated %}
+
+        <a
+            href="{{ url_for('buy_now', product_id=product.id) }}"
+            class="buy-now-btn">
+
+            Buy Now
+
+        </a>
+
+    {% else %}
+
+        <a
+            href="{{ url_for('login') }}"
+            class="buy-now-btn">
+
+            Login to Buy
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+        {% else %}
+
+        <a
+            href="{{ url_for('login') }}"
+            class="buy-btn">
+
+            Login to Buy
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

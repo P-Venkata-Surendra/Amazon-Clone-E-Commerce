@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products - Amazon Clone</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Amazon<span>.clone</span>
+    </div>
+
+    <form
+        class="search-box"
+        action="{{ url_for('products') }}"
+        method="GET">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search products..."
+        >
+
+        <button type="submit">
+            🔍
+        </button>
+
+    </form>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('index') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('cart') }}">
+            🛒 Cart
+        </a>
+
+        {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('orders') }}">
+            Orders
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+        {% else %}
+
+        <a href="{{ url_for('login') }}">
+            Login
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<section class="products-page">
+
+    <aside class="sidebar">
+
+        <h3>
+            Categories
+        </h3>
+
+        <a href="{{ url_for('products') }}">
+            All Products
+        </a>
+
+        {% for category in categories %}
+
+        <a href="{{ url_for('products', category=category.id) }}">
+            {{ category.name }}
+        </a>
+
+        {% endfor %}
+
+    </aside>
+
+
+    <main class="product-results">
+
+        <h1>
+            {% if search %}
+                Search results for "{{ search }}"
+            {% else %}
+                All Products
+            {% endif %}
+        </h1>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <img
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                >
+
+                <div class="product-info">
+
+                    <h3>
+                        {{ product.name }}
+                    </h3>
+
+                    <div class="rating">
+                        ⭐ {{ product.rating }}
+                    </div>
+
+                    <p class="price">
+                        ₹{{ "%.2f"|format(product.price|float) }}
+                    </p>
+
+                    <a
+                        href="{{ url_for('product_details', product_id=product.id) }}"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                    {% if current_user.is_authenticated %}
+
+                    <a
+                        href="{{ url_for('add_to_cart', product_id=product.id) }}"
+                        class="cart-btn">
+
+                        Add to Cart
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h2>
+                    No products found
+                </h2>
+
+                <p>
+                    Try another search.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Amazon Clone</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header class="simple-header">
+
+    <a href="{{ url_for('index') }}"
+       class="logo">
+
+        Amazon<span>.clone</span>
+
+    </a>
+
+</header>
+
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>
+            Sign in
+        </h1>
+
+        <form method="POST">
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit"
+                    class="primary-btn">
+
+                Sign in
+
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+
+            New to Amazon Clone?
+
+            <a href="{{ url_for('register') }}">
+                Create your account
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
